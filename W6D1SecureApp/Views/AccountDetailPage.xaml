@@ -5,11 +5,12 @@
 
     <VerticalStackLayout Padding="20" Spacing="15">
 
+
         <Label Text="Account Details"
                FontSize="24"
                HorizontalOptions="Center" />
 
-        <Grid RowDefinitions="Auto,Auto,Auto,Auto"
+        <Grid RowDefinitions="Auto,Auto,Auto,Auto, Auto"
               ColumnDefinitions="Auto,*"
               ColumnSpacing="10"
               RowSpacing="10">
@@ -23,9 +24,17 @@
             <Label Text="Username or Reference:" Grid.Row="2" Grid.Column="0" />
             <Entry x:Name="UsernameEntry" Grid.Row="2" Grid.Column="1" />
 
-            <Label Text="Notes:" Grid.Row="3" Grid.Column="0" />
+            <Label Text="Secure PIN:" Grid.Row="3" Grid.Column="0" />
+            <Entry x:Name="SecurePinEntry"
+       Grid.Row="3"
+       Grid.Column="1"
+       Placeholder="Secure PIN"
+       IsPassword="True" />
+
+
+            <Label Text="Notes:" Grid.Row="4" Grid.Column="0" />
             <Editor x:Name="NotesEditor"
-                    Grid.Row="3"
+                    Grid.Row="4"
                     Grid.Column="1"
                     AutoSize="TextChanges"
                     HeightRequest="120" />

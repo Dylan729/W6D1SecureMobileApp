@@ -9,27 +9,30 @@
                FontSize="24"
                HorizontalOptions="Center" />
 
-        <CollectionView x:Name="AccountsList"
-                        SelectionMode="Single"
-                        SelectionChanged="OnAccountSelected">
+        <CollectionView x:Name="AccountsCollectionView"
+                Margin="10"
+                SelectionMode="Single"
+                SelectionChanged="OnAccountSelected">
             <CollectionView.ItemTemplate>
                 <DataTemplate>
                     <Border Stroke="Gray"
-        StrokeThickness="1"
-        Padding="10"
-        Margin="5"
-        StrokeShape="RoundRectangle 8">
-
+                    StrokeThickness="1"
+                    Padding="10"
+                    Margin="5"
+                    StrokeShape="RoundRectangle 8">
                         <VerticalStackLayout>
                             <Label Text="{Binding ServiceName}" FontAttributes="Bold" />
                             <Label Text="{Binding Category}" FontSize="12" />
                         </VerticalStackLayout>
-
                     </Border>
-
                 </DataTemplate>
             </CollectionView.ItemTemplate>
         </CollectionView>
+        <Button Text="Delete Selected Account"
+        x:Name="DeleteButton"
+        Margin="10"
+        Clicked="OnDeleteButtonClicked" />
+
 
         <Button Text="Add New Account"
                 BackgroundColor="#0078D4"

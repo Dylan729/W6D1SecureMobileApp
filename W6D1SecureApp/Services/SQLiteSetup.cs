@@ -1,4 +1,6 @@
 ﻿using System.IO;
+using SecureApp.Models;
+using SecureApp.Views;
 
 namespace SecureApp.Services
 {

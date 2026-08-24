@@ -10,13 +10,53 @@ public partial class HomePage : ContentPage
     public HomePage()
     {
         InitializeComponent();
-        LoadAccounts();
     }
 
-    private async void LoadAccounts()
+    private async void OnDeleteButtonClicked(object sender, EventArgs e)
     {
-        AccountsList.ItemsSource = await _service.GetAccountsAsync();
+        var selected = AccountsCollectionView.SelectedItem as AccountName;
+
+        if (selected == null)
+        {
+            await DisplayAlertAsync("Delete", "Please select an account first.", "OK");
+            return;
+        }
+
+        // Ask user for PIN
+        string enteredPin = await DisplayPromptAsync(
+            "Secure PIN Required",
+            "Enter the PIN to delete this account:",
+            "Delete",
+            "Cancel",
+            maxLength: 10,
+            keyboard: Keyboard.Numeric);
+
+        if (enteredPin == null)
+            return; // User cancelled
+
+        // Retrieve stored PIN
+        var storedPin = await SecureStorage.Default.GetAsync($"pin_{selected.Id}");
+
+        if (storedPin != enteredPin)
+        {
+            await DisplayAlertAsync("Error", "Incorrect PIN.", "OK");
+            return;
+        }
+
+        // Delete from SQLite
+        await _service.DeleteAccountAsync(selected);
+
+        // Delete sensitive PIN
+        SecureStorage.Default.Remove($"pin_{selected.Id}");
+
+        await DisplayAlertAsync("Deleted", "Account deleted successfully.", "OK");
+
+        // Navigate back to HomePage
+        await Shell.Current.GoToAsync("..");
+
     }
+
+
 
     private void OnAddClicked(object sender, EventArgs e)
     {
@@ -25,9 +65,17 @@ public partial class HomePage : ContentPage
 
     private void OnAccountSelected(object sender, SelectionChangedEventArgs e)
     {
-        if (e.CurrentSelection.FirstOrDefault() is AccountName item)
-        {
-            Navigation.PushAsync(new AccountDetailPage(item));
-        }
+        var selected = e.CurrentSelection.FirstOrDefault() as AccountName;
+
+        if (selected == null)
+            return;
+
     }
+
+    protected override async void OnAppearing()
+    {
+        base.OnAppearing();
+        AccountsCollectionView.ItemsSource = await _service.GetAccountsAsync();
+    }
+
 }

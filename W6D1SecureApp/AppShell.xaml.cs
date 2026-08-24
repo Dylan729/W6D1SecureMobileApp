@@ -1,4 +1,6 @@
 ﻿using SecureApp.Views;
+using SecureApp.Models;
+
 
 namespace W6D1SecureApp
 {
