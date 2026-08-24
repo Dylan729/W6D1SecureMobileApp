@@ -1,0 +1,53 @@
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="SecureApp.Views.AccountDetailPage"
+             Title="Account Details">
+
+    <VerticalStackLayout Padding="20" Spacing="15">
+
+        <Label Text="Account Details"
+               FontSize="24"
+               HorizontalOptions="Center" />
+
+        <Grid RowDefinitions="Auto,Auto,Auto,Auto"
+              ColumnDefinitions="Auto,*"
+              ColumnSpacing="10"
+              RowSpacing="10">
+
+            <Label Text="Service Name:" Grid.Row="0" Grid.Column="0" />
+            <Entry x:Name="ServiceNameEntry" Grid.Row="0" Grid.Column="1" />
+
+            <Label Text="Category:" Grid.Row="1" Grid.Column="0" />
+            <Entry x:Name="CategoryEntry" Grid.Row="1" Grid.Column="1" />
+
+            <Label Text="Username or Reference:" Grid.Row="2" Grid.Column="0" />
+            <Entry x:Name="UsernameEntry" Grid.Row="2" Grid.Column="1" />
+
+            <Label Text="Notes:" Grid.Row="3" Grid.Column="0" />
+            <Editor x:Name="NotesEditor"
+                    Grid.Row="3"
+                    Grid.Column="1"
+                    AutoSize="TextChanges"
+                    HeightRequest="120" />
+        </Grid>
+
+        <HorizontalStackLayout Spacing="15">
+            <Button Text="Save"
+                    BackgroundColor="#0078D4"
+                    TextColor="White"
+                    Clicked="OnSaveClicked" />
+
+            <Button Text="Delete"
+                    BackgroundColor="#D40000"
+                    TextColor="White"
+                    Clicked="OnDeleteClicked" />
+        </HorizontalStackLayout>
+
+        <Label x:Name="ResultLabel"
+               Text=""
+               TextColor="Green"
+               FontAttributes="Bold"
+               HorizontalOptions="Center" />
+
+    </VerticalStackLayout>
+</ContentPage>
