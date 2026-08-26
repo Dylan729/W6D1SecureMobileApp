@@ -1,7 +1,8 @@
-<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
-             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-             x:Class="SecureApp.Views.AccountDetailPage"
-             Title="Account Details">
+<ContentPage
+    x:Class="W6D1SecureApp.Views.AccountDetailPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml">
+
 
     <VerticalStackLayout Padding="20" Spacing="15">
 

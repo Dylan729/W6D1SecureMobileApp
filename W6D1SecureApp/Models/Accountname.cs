@@ -1,10 +1,13 @@
-﻿using SecureApp.Services;
-using SecureApp.Views;
+﻿using SQLite;
+using W6D1SecureApp.Views;
+using W6D1SecureApp.Services;
 
-namespace SecureApp.Models
+
+namespace W6D1SecureApp.Models
 {
     public class AccountName
     {
+        [PrimaryKey, AutoIncrement]
         public int Id { get; set; }
         public string ServiceName { get; set; } = string.Empty;
         public string Category { get; set; } = string.Empty;

@@ -1,8 +1,6 @@
 ﻿using System.IO;
-using SecureApp.Models;
-using SecureApp.Views;
 
-namespace SecureApp.Services
+namespace W6D1SecureApp.Services
 {
     public static class SQLiteSetup
     {

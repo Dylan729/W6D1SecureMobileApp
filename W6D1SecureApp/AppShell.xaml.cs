@@ -1,5 +1,5 @@
-﻿using SecureApp.Views;
-using SecureApp.Models;
+﻿using W6D1SecureApp.Views;
+using W6D1SecureApp.Models;
 
 
 namespace W6D1SecureApp

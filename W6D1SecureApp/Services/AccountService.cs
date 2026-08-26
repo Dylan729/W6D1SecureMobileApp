@@ -1,8 +1,7 @@
 ﻿using SQLite;
-using SecureApp.Models;
-using SecureApp.Views;
+using W6D1SecureApp.Models;
 
-namespace SecureApp.Services
+namespace W6D1SecureApp.Services
 {
     public class AccountService
     {
@@ -14,6 +13,13 @@ namespace SecureApp.Services
             // Initialize the connection using the path from SQLiteSetup
             var dbPath = SQLiteSetup.GetDatabasePath();
             _db = new SQLiteAsyncConnection(dbPath);
+
+            // ONE-TIME FIX: the AccountName table may have been created
+            // before [PrimaryKey, AutoIncrement] was added to the model.
+            // Dropping and recreating rebuilds it with the correct schema.
+            // Remove this DropTableAsync line after running the app once -
+            // leaving it in would wipe your data on every launch.
+            _db.DropTableAsync<AccountName>().Wait();
 
             // Ensure the table exists
             _db.CreateTableAsync<AccountName>().Wait();
@@ -28,7 +34,7 @@ namespace SecureApp.Services
         }
 
         // Retrieve a single account by ID
-        public Task<AccountName?> GetAccountAsync(int id)
+        public Task<AccountName> GetAccountAsync(int id)
         {
             return _db.Table<AccountName>()
                       .Where(a => a.Id == id)

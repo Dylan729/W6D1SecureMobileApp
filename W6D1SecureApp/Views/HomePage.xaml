@@ -1,7 +1,8 @@
-<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
-             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-             x:Class="SecureApp.Views.HomePage"
-             Title="Accounts">
+<ContentPage
+    x:Class="W6D1SecureApp.Views.HomePage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml">
+
 
     <VerticalStackLayout Padding="20" Spacing="15">
 
@@ -28,11 +29,6 @@
                 </DataTemplate>
             </CollectionView.ItemTemplate>
         </CollectionView>
-        <Button Text="Delete Selected Account"
-        x:Name="DeleteButton"
-        Margin="10"
-        Clicked="OnDeleteButtonClicked" />
-
 
         <Button Text="Add New Account"
                 BackgroundColor="#0078D4"

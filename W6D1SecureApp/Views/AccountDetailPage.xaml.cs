@@ -1,7 +1,8 @@
-using SecureApp.Models;
-using SecureApp.Services;
+using W6D1SecureApp.Models;
+using W6D1SecureApp.Services;
 
-namespace SecureApp.Views;
+namespace W6D1SecureApp.Views;
+
 
 public partial class AccountDetailPage : ContentPage
 {
@@ -23,8 +24,19 @@ public partial class AccountDetailPage : ContentPage
         NotesEditor.Text = _item.Notes;
 
         // Load sensitive PIN securely
-        var storedPin = await SecureStorage.GetAsync($"pin_{_item.Id}");
-        SecurePinEntry.Text = storedPin;
+        // Guarded: on Android, a stale encryption key (e.g. after a
+        // redeploy without a full uninstall) makes SecureStorage.GetAsync
+        // throw instead of returning null, which otherwise crashes here
+        // with an unhandled exception before Delete is even clicked.
+        try
+        {
+            var storedPin = await SecureStorage.GetAsync($"pin_{_item.Id}");
+            SecurePinEntry.Text = storedPin;
+        }
+        catch
+        {
+            SecurePinEntry.Text = string.Empty;
+        }
     }
 
     private async void OnSaveClicked(object sender, EventArgs e)
@@ -35,36 +47,71 @@ public partial class AccountDetailPage : ContentPage
         _item.Notes = NotesEditor.Text;
 
         await _service.SaveAccountAsync(_item);
+
         if (!string.IsNullOrWhiteSpace(SecurePinEntry.Text))
         {
-            await SecureStorage.SetAsync($"pin_{_item.Id}", SecurePinEntry.Text);
+            try
+            {
+                await SecureStorage.SetAsync($"pin_{_item.Id}", SecurePinEntry.Text);
+            }
+            catch
+            {
+                // ignore SecureStorage write errors
+            }
         }
+
         ResultLabel.Text = "Saved successfully";
     }
 
     private async void OnDeleteClicked(object sender, EventArgs e)
     {
-        // Ask the user to confirm deletion
-        bool confirm = await DisplayAlertAsync(
-            "Delete Account",
-            "Are you sure you want to delete this account?",
-            "Delete",
-            "Cancel");
-
-        if (!confirm)
-            return; // User cancelled
-
-        if (_item.Id != 0)
+        if (_item.Id == 0)
         {
-            // Delete from SQLite
-            await _service.DeleteAccountAsync(_item);
-
-            // Delete sensitive PIN from SecureStorage
-            SecureStorage.Default.Remove($"pin_{_item.Id}");
-
-            ResultLabel.Text = "Deleted";
+            // Nothing saved yet - just leave the page
+            await Navigation.PopAsync();
+            return;
         }
+
+        string? storedPin = null;
+        try
+        {
+            storedPin = await SecureStorage.GetAsync($"pin_{_item.Id}");
+        }
+        catch
+        {
+            storedPin = null;
+        }
+
+        string enteredPin = await DisplayPromptAsync(
+            "Confirm PIN",
+            "Enter the PIN for this account to delete it:",
+            accept: "Delete",
+            cancel: "Cancel",
+            maxLength: 20,
+            keyboard: Keyboard.Numeric);
+
+        if (enteredPin == null) // user tapped Cancel
+            return;
+
+        if (string.IsNullOrEmpty(storedPin) || enteredPin != storedPin)
+        {
+            await DisplayAlertAsync("Incorrect PIN", "That PIN doesn't match. Account not deleted.", "OK");
+            return;
+        }
+
+        await _service.DeleteAccountAsync(_item);
+
+        try
+        {
+            SecureStorage.Default.Remove($"pin_{_item.Id}");
+        }
+        catch
+        {
+            // ignore SecureStorage remove errors
+        }
+
+        ResultLabel.Text = "Deleted";
+
+        await Navigation.PopAsync();
     }
-
-
 }
